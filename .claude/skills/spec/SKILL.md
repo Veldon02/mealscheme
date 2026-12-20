@@ -1,0 +1,18 @@
+---
+name: spec
+description: Turn a feature or phase into a written spec tied to requirement ids, by interviewing the user. Use before building anything non-trivial in meal-scheme.
+argument-hint: "<feature or phase, e.g. 'phase 3 library' or 'rename library item'>"
+---
+
+Write a spec for: $ARGUMENTS
+
+1. Read the matching sections of `docs/meal-scheme-business-requirements.md` and list the requirement ids in scope. Check which delivery phase this belongs to; if it is ahead of the current phase or on the backlog, say so and stop.
+2. Read the existing code and ADRs that this touches.
+3. Interview the user about whatever the requirements leave open: edge cases, error behaviour, UX details, data shape. Ask a few questions at a time, and skip anything the doc already answers. Answers that change a requirement go into the requirements doc too (then `/sync-requirements`).
+4. Write `docs/specs/<NN>-<slug>.md` with these sections:
+   - **Requirements**: the ids, one line each.
+   - **Behaviour**: what the user and the API see, including failure cases and their Problem Details.
+   - **Design**: domain model changes, endpoints, migrations (backward compatible, OPS-4), and which layer each rule lives in.
+   - **Acceptance tests**: the unit and integration tests that define done, named so they map to ids (e.g. `BR4_...`). No end-to-end tests (TEST-4).
+   - **Out of scope**.
+5. Keep it short enough to review in a few minutes. Then suggest `/plan-review`, and building it in a fresh session that starts from the spec.
