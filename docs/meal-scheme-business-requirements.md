@@ -245,7 +245,7 @@ Engineering process is part of the product. The MVP is not done until tests, pip
 - **TEST-1** Unit tests cover domain rules, especially every BR rule.
 - **TEST-2** Integration tests run the API against a real PostgreSQL instance (e.g. Testcontainers), covering auth, household isolation and each endpoint’s happy and failure paths.
 - **TEST-3** Frontend unit tests cover components with logic, such as the entry form and week navigation.
-- **TEST-4** A small set of end-to-end tests (e.g. Playwright) covers sign-in, planning an entry with an inline new item, and viewing a past week.
+- **TEST-4** Automated end-to-end and browser tests (e.g. Playwright) are out of scope. Key flows such as sign-in, planning an entry with an inline new item, and viewing a past week are checked manually before release.
 - **TEST-5** All tests run in CI on every pull request and must pass before merge.
 
 ### Delivery and operations
@@ -331,7 +331,7 @@ Build in five thin phases. Each phase ends deployed to Azure through the pipelin
 2. **Identity and households.** Google sign-in, user records, create and switch households, add member by email with pending members, and authorization on every endpoint. Requirements: AUTH, HH, SEC-1 to SEC-3, BR-1, BR-2, BR-15.
 3. **Library.** Dishes, sides, proteins and places with name normalization, uniqueness, rename and archive. Requirements: LIB, BR-3 to BR-7.
 4. **Week planner.** Week view on desktop and mobile, meal entries of all three types with inline item creation, day notes, week navigation and read-only past weeks. Requirements: PLAN, ENTRY, NOTE, HIST, UX, BR-8 to BR-14, PERF.
-5. **Hardening and launch.** End-to-end tests, accessibility pass, rate limiting, error and empty states, then real use by the household for the four-week success period. Requirements: TEST-4, SEC-8, UX-7 to UX-9.
+5. **Hardening and launch.** Manual check of key flows, accessibility pass, rate limiting, error and empty states, then real use by the household for the four-week success period. Requirements: TEST-4, SEC-8, UX-7 to UX-9.
 
 **Definition of done for every task**
 
