@@ -4,7 +4,7 @@ Shared weekly meal planner for a small household. Requirements: [docs/meal-schem
 
 | Folder | Contents |
 | --- | --- |
-| `backend/` | ASP.NET Core Web API and its unit and integration tests |
+| `backend/` | ASP.NET Core Web API and its unit tests |
 | `frontend/` | Single-page app (framework to be chosen) |
 | `infra/` | Terraform for Azure and DNS, production only |
 | `.github/workflows/` | CI/CD pipelines |
