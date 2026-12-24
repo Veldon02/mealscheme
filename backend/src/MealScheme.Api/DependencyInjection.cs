@@ -24,7 +24,6 @@ public static class DependencyInjection
 
         return services
             .AddErrorHandling()
-            .AddHstsPolicy()
             .AddCorsPolicy()
             .AddLogs(configuration)
             .AddApplicationInsights(configuration);
@@ -38,17 +37,6 @@ public static class DependencyInjection
 
         // By default only Development throws for malformed input. Elsewhere the client would get an empty 400 (ARC-2).
         services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
-        return services;
-    }
-
-    private static IServiceCollection AddHstsPolicy(this IServiceCollection services)
-    {
-        services.AddHsts(options =>
-        {
-            options.MaxAge = TimeSpan.FromDays(365);
-            options.IncludeSubDomains = true;
-        });
-
         return services;
     }
 

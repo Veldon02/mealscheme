@@ -96,6 +96,42 @@ public class SecurityHeadersMiddlewareTests
         Assert.Equal(StrictPolicy, _context.Response.Headers.ContentSecurityPolicy);
     }
 
+    [Fact]
+    [Trait("Requirement", "SEC-4")]
+    public async Task InvokeAsync_HttpsInProductionAndHeadersAreClearedDownstream_StillSetsHsts()
+    {
+        // Arrange
+        _context.Request.Scheme = "https";
+        var middleware = new SecurityHeadersMiddleware(ClearHeaders, _environment);
+
+        // Act
+        await middleware.InvokeAsync(_context);
+        await _response.StartAsync();
+
+        // Assert
+        Assert.Equal("max-age=31536000; includeSubDomains", _context.Response.Headers.StrictTransportSecurity);
+    }
+
+    [Theory]
+    [Trait("Requirement", "SEC-4")]
+    [InlineData("Development", "https")]
+    [InlineData("Staging", "https")]
+    [InlineData("Production", "http")]
+    public async Task InvokeAsync_NotProductionOrNotHttps_SetsNoHsts(string environment, string scheme)
+    {
+        // Arrange
+        _environment.EnvironmentName.Returns(environment);
+        _context.Request.Scheme = scheme;
+        var middleware = new SecurityHeadersMiddleware(_ => Task.CompletedTask, _environment);
+
+        // Act
+        await middleware.InvokeAsync(_context);
+        await _response.StartAsync();
+
+        // Assert
+        Assert.DoesNotContain("Strict-Transport-Security", _context.Response.Headers);
+    }
+
     #endregion
 
     // What the exception handler does before it writes an error response.
