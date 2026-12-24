@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../../src/MealScheme.Api/MealScheme.Api.csproj" />
+    </ItemGroup>
+</Project>

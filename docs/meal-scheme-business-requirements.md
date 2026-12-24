@@ -219,7 +219,7 @@ Engineering process is part of the product. The MVP is not done until tests, pip
 
 ### Security
 
-- **SEC-1** Every API endpoint except health checks requires authentication.
+- **SEC-1** Every API endpoint except health checks requires authentication. Phase 1 has one temporary exception: an anonymous GET /api/hello that reads no household data, used by the walking-skeleton hello page. It is deleted in phase 2.
 - **SEC-2** Authorization checks household membership and role on every request, server side (BR-1, BR-2). One household’s data is never returned to another household’s members. This needs dedicated tests.
 - **SEC-3** Google tokens are validated properly (issuer, audience, signature, expiry). Session tokens or cookies are short-lived. Prefer HttpOnly, Secure, SameSite cookies over storing tokens in browser storage.
 - **SEC-4** HTTPS only, with HSTS. CORS allows only the app’s own frontend origin.
@@ -243,7 +243,7 @@ Engineering process is part of the product. The MVP is not done until tests, pip
 ### Testing
 
 - **TEST-1** Unit tests cover domain rules, especially every BR rule.
-- **TEST-2** Integration tests run the API against a real PostgreSQL instance (e.g. Testcontainers), covering auth, household isolation and each endpoint’s happy and failure paths.
+- **TEST-2** Integration tests are out of scope for now. When they are added, they run the API against a real PostgreSQL instance (e.g. Testcontainers), covering auth, household isolation and each endpoint’s happy and failure paths.
 - **TEST-3** Frontend unit tests cover components with logic, such as the entry form and week navigation.
 - **TEST-4** Automated end-to-end and browser tests (e.g. Playwright) are out of scope. Key flows such as sign-in, planning an entry with an inline new item, and viewing a past week are checked manually before release.
 - **TEST-5** All tests run in CI on every pull request and must pass before merge.
@@ -336,7 +336,7 @@ Build in five thin phases. Each phase ends deployed to Azure through the pipelin
 **Definition of done for every task**
 
 - [ ] Linked to requirement ids from this document
-- [ ] Unit and integration tests written and passing in CI
+- [ ] Unit tests written and passing in CI (integration tests are out of scope for now, TEST-2)
 - [ ] Business rules enforced in the API, not only in the UI
 - [ ] Errors returned as Problem Details and logged with a correlation id
 - [ ] No secrets committed. Infrastructure changes are made in IaC.

@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/TestResults/
+**/.env
+tests/
+Dockerfile
+README.md
