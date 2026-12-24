@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MealScheme.Api/MealScheme.Api.csproj" />
+    <Project Path="src/MealScheme.Application/MealScheme.Application.csproj" />
+    <Project Path="src/MealScheme.Domain/MealScheme.Domain.csproj" />
+    <Project Path="src/MealScheme.Infrastructure/MealScheme.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MealScheme.Api.UnitTests/MealScheme.Api.UnitTests.csproj" />
+    <Project Path="tests/MealScheme.Application.UnitTests/MealScheme.Application.UnitTests.csproj" />
+    <Project Path="tests/MealScheme.Domain.UnitTests/MealScheme.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>

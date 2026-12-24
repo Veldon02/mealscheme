@@ -21,9 +21,11 @@ should_check() {
 
 ran=0
 
-if should_check backend && ls backend/*.sln backend/*.slnx >/dev/null 2>&1; then
+if should_check backend && [ -f backend/MealScheme.slnx ]; then
   echo "== backend: format, build, test"
   dotnet format backend --verify-no-changes
+  # The line above skips generated files, and EF Core writes some with a BOM and CRLF.
+  dotnet format whitespace backend --folder --include-generated --exclude '**/obj/**' '**/bin/**' --verify-no-changes
   dotnet build backend --nologo -warnaserror
   dotnet test backend --nologo --no-build
   ran=1

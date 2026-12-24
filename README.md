@@ -10,4 +10,4 @@ Shared weekly meal planner for a small household. Requirements: [docs/meal-schem
 | `.github/workflows/` | CI/CD pipelines |
 | `docs/` | Requirements and architecture decision records |
 
-Run locally with `docker compose up` (copy `.env.example` to `.env` first).
+Run locally with `docker compose up --build` (copy `.env.example` to `.env` first). The API is then at http://localhost:8080, with its docs at http://localhost:8080/scalar.

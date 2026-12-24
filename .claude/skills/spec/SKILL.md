@@ -13,6 +13,6 @@ Write a spec for: $ARGUMENTS
    - **Requirements**: the ids, one line each.
    - **Behaviour**: what the user and the API see, including failure cases and their Problem Details.
    - **Design**: domain model changes, endpoints, migrations (backward compatible, OPS-4), and which layer each rule lives in.
-   - **Acceptance tests**: the unit tests that define done, named so they map to ids (e.g. `BR4_...`), plus the manual `/verify-app` checks for what unit tests can't cover. No integration tests for now (TEST-2) and no end-to-end tests (TEST-4).
+   - **Acceptance tests**: the unit tests that define done, named `{what is tested}_{case}_{expected result}` and mapped to ids with `[Trait("Requirement", "BR-4")]`, plus the manual `/verify-app` checks for what unit tests can't cover. No integration tests for now (TEST-2) and no end-to-end tests (TEST-4).
    - **Out of scope**.
 5. Keep it short enough to review in a few minutes. Then suggest `/plan-review`, and building it in a fresh session that starts from the spec.
