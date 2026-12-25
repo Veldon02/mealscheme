@@ -208,7 +208,7 @@ Engineering process is part of the product. The MVP is not done until tests, pip
 | Area | Choice |
 | --- | --- |
 | Backend | ASP.NET Core Web API on the current .NET LTS release, C# |
-| Frontend | Single-page app in Angular or React (to be chosen before build starts), TypeScript |
+| Frontend | Single-page app in React, built with Vite, TypeScript |
 | Database | PostgreSQL on Neon, accessed with EF Core and versioned migrations |
 | API hosting | Azure Container Apps on the Consumption plan, scaling to zero when idle |
 | Frontend hosting | Static hosting, e.g. Azure Static Web Apps |
@@ -310,7 +310,6 @@ The assumptions below fill gaps in the discovery rounds. Change any that are wro
 
 **Open technical decisions for the engineer**
 
-- [ ] Angular or React for the frontend
 - [ ] Auth flow: backend-issued HttpOnly cookie (backend-for-frontend) or bearer tokens. This depends on whether frontend and API share a domain.
 
 **Decided technical choices**
@@ -323,6 +322,7 @@ The assumptions below fill gaps in the discovery rounds. Change any that are wro
 | Domain | mealscheme.com, registered with Cloudflare Registrar and using Cloudflare DNS. Records pointing to Azure are DNS only (not proxied) so Azure can issue managed certificates. A shared domain (e.g. app and api subdomains) makes a cookie-based auth flow straightforward. |
 | API hosting | Azure Container Apps on the Consumption plan, scaling to zero when idle. Reasons are in docs/adr/0001-api-hosting.md. |
 | Image registry | GitHub Container Registry with public images. Reasons are in docs/adr/0002-image-registry.md. |
+| Frontend stack | React with Vite, Base UI components and CSS Modules. Reasons are in docs/adr/0003-frontend-stack.md. |
 
 ## Delivery phases for an AI-assisted build
 

@@ -1,4 +1,4 @@
-# Local system (OPS-2). Copy .env.example to .env first. The frontend joins once its framework is chosen.
+# Local system (OPS-2). Copy .env.example to .env first. The frontend joins once it is scaffolded.
 services:
   db:
     image: postgres:18.7 # the version of the Neon project
