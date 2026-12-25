@@ -22,7 +22,7 @@ All checks: `bash scripts/check.sh` (what CI runs; skips parts that aren't scaff
 - Backend layers (ARC-1): Domain depends on nothing, Application on Domain, Infrastructure on Application, Api wires them up. Business rules live in Domain or Application so they are testable without HTTP or a database.
 - Every table carries a household id and every query filters by it (ARC-4, SEC-2). A missing filter leaks one household's meals to another, and no automated test catches it while integration tests are out of scope (TEST-2), so check it by hand and in review.
 - Meal slot types come from data, not enums or switch statements (ARC-5).
-- The frontend framework (Angular or React) is not chosen yet. Don't scaffold `frontend/` or pick one; it needs an ADR in `docs/adr/` first.
+- The frontend is React with Vite, Base UI and CSS Modules (`docs/adr/0003-frontend-stack.md`). `frontend/` is not scaffolded yet; it needs its own spec first.
 - End-to-end and browser tests are out of scope (TEST-4), and so are integration tests for now (TEST-2). Write unit tests instead, and list what they can't cover as manual checks in the spec.
 - Free or lowest-cost Azure tiers are a hard constraint. Flag anything that costs money.
 - The dev machine is Windows; the shell scripts run under Git Bash and in CI on Linux, so keep them POSIX.
