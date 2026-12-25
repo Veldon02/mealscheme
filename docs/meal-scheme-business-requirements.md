@@ -210,7 +210,7 @@ Engineering process is part of the product. The MVP is not done until tests, pip
 | Backend | ASP.NET Core Web API on the current .NET LTS release, C# |
 | Frontend | Single-page app in Angular or React (to be chosen before build starts), TypeScript |
 | Database | PostgreSQL on Neon, accessed with EF Core and versioned migrations |
-| API hosting | Azure Container Apps or Azure App Service, on the lowest-cost tier that works |
+| API hosting | Azure Container Apps on the Consumption plan, scaling to zero when idle |
 | Frontend hosting | Static hosting, e.g. Azure Static Web Apps |
 | Identity | Google as the only identity provider (OpenID Connect) |
 | Source and CI/CD | Git repository with automated pipelines, e.g. GitHub Actions |
@@ -311,7 +311,6 @@ The assumptions below fill gaps in the discovery rounds. Change any that are wro
 **Open technical decisions for the engineer**
 
 - [ ] Angular or React for the frontend
-- [ ] Azure Container Apps or Azure App Service for the API
 - [ ] Auth flow: backend-issued HttpOnly cookie (backend-for-frontend) or bearer tokens. This depends on whether frontend and API share a domain.
 
 **Decided technical choices**
@@ -322,6 +321,8 @@ The assumptions below fill gaps in the discovery rounds. Change any that are wro
 | Environments | Production only for the MVP |
 | Local system testing | Docker Compose runs API, frontend and PostgreSQL together |
 | Domain | mealscheme.com, registered with Cloudflare Registrar and using Cloudflare DNS. Records pointing to Azure are DNS only (not proxied) so Azure can issue managed certificates. A shared domain (e.g. app and api subdomains) makes a cookie-based auth flow straightforward. |
+| API hosting | Azure Container Apps on the Consumption plan, scaling to zero when idle. Reasons are in docs/adr/0001-api-hosting.md. |
+| Image registry | GitHub Container Registry with public images. Reasons are in docs/adr/0002-image-registry.md. |
 
 ## Delivery phases for an AI-assisted build
 
