@@ -8,7 +8,7 @@ Accepted, 2026-12-25.
 
 The frontend is a single-page app in TypeScript. The requirements left the choice open between Angular and React. These requirements constrain it:
 
-- **ENTRY-2, ENTRY-3, UX-4, UX-9**: the entry picker is a searchable dropdown that can create a new item in place, and it must work by keyboard and by touch.
+- **ENTRY-2, ENTRY-3, UX-4**: the entry picker is a searchable dropdown that can create a new item in place, and it must work by keyboard and by touch.
 - **UX-1, UX-2**: one week view with two custom layouts, a 7-column grid on desktop and a vertical list on a phone.
 - **SEC-7**: a Content-Security-Policy, on static hosting that can't generate a nonce per request.
 - **PERF-1**: a week renders in under 2 seconds on a mid-range phone over 4G.
@@ -25,12 +25,12 @@ Easier:
 
 - Base UI documents a combobox that creates new items, which is the pattern ENTRY-3 needs.
 - Components come without a look of their own, so the two week layouts don't have to override one.
-- Styles ship as plain CSS files, which should allow a policy without `unsafe-inline` for styles. This is not tested yet.
+- Styles ship as plain CSS files, which allows a policy without `unsafe-inline` for styles. Checked in a browser with the hello page. Later components need the same check.
 - No cost: every package is open source, and the build is static files that fit a free hosting plan.
 
 Harder:
 
-- All styling is ours to write, including focus and contrast (UX-9).
+- All styling is ours to write.
 - The stack is several separate packages, so there are more updates and more dependency scan results to handle (SEC-9) than with one framework that includes everything.
 - React sets few conventions, so the folder structure and state rules have to be written down and kept in review.
 

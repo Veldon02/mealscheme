@@ -19,6 +19,19 @@ should_check() {
   fi
 }
 
+# Fails if a generated file or folder differs from the copy made before it was regenerated. Not compared with git,
+# so uncommitted but current files pass. In CI the copy is the committed version.
+snapshots="$(mktemp -d)"
+trap 'rm -rf "$snapshots"' EXIT
+
+fail_if_changed() {
+  local snapshot="$1" current="$2"
+  if ! diff -r "$snapshot" "$current"; then
+    echo "$current was out of date and has been regenerated. Review the change and run the checks again." >&2
+    exit 1
+  fi
+}
+
 ran=0
 
 if should_check backend && [ -f backend/MealScheme.slnx ]; then
@@ -26,14 +39,27 @@ if should_check backend && [ -f backend/MealScheme.slnx ]; then
   dotnet format backend --verify-no-changes
   # The line above skips generated files, and EF Core writes some with a BOM and CRLF.
   dotnet format whitespace backend --folder --include-generated --exclude '**/obj/**' '**/bin/**' --verify-no-changes
+  cp backend/openapi/MealScheme.Api.json "$snapshots/openapi.json"
+  # Without this file the build always writes the document. With it, an up-to-date build skips that and would miss
+  # an edited or restored copy.
+  rm -f backend/src/MealScheme.Api/obj/MealScheme.Api.OpenApiFiles.cache
   dotnet build backend --nologo -warnaserror
+  fail_if_changed "$snapshots/openapi.json" backend/openapi/MealScheme.Api.json
   dotnet test backend --nologo --no-build
   ran=1
 fi
 
-if should_check frontend && [ -f frontend/package.json ]; then
-  echo "== frontend: lint, test, build"
-  (cd frontend && npm run --if-present lint && npm test --if-present && npm run --if-present build)
+# The client is generated from backend/openapi, so a change there can leave it out of date (ARC-3).
+if { should_check frontend || should_check backend/openapi; } && [ -f frontend/package.json ]; then
+  echo "== frontend: audit, generated client, lint, test, build"
+  [ -d frontend/node_modules ] || npm --prefix frontend ci
+  npm --prefix frontend audit --audit-level=high
+  cp -r frontend/src/api/generated "$snapshots/client"
+  npm --prefix frontend run generate
+  fail_if_changed "$snapshots/client" frontend/src/api/generated
+  npm --prefix frontend run lint
+  npm --prefix frontend test
+  VITE_API_ORIGIN=http://localhost:8080 npm --prefix frontend run build
   ran=1
 fi
 
