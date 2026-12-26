@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
     <PropertyGroup>
-        <!-- The build writes MealScheme.Api.json here (ARC-3). The default is obj/. -->
-        <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/bin/$(Configuration)/$(TargetFramework)</OpenApiDocumentsDirectory>
+        <!-- Every build refreshes the committed MealScheme.Api.json here. The frontend generates its client from it (ARC-3). -->
+        <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../openapi</OpenApiDocumentsDirectory>
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../MealScheme.Infrastructure/MealScheme.Infrastructure.csproj" />

@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.sln text eol=crlf
+backend/openapi/** linguist-generated
+frontend/src/api/generated/** linguist-generated

@@ -1,0 +1,7 @@
+.message {
+  overflow-wrap: anywhere;
+}
+
+.version {
+  color: var(--color-text-muted);
+}

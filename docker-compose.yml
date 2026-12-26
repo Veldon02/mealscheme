@@ -1,4 +1,4 @@
-# Local system (OPS-2). Copy .env.example to .env first. The frontend joins once it is scaffolded.
+# Local system (OPS-2). Copy .env.example to .env first.
 services:
   db:
     image: postgres:18.7 # the version of the Neon project
@@ -33,11 +33,23 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__MealScheme: *connection-string
+      # The frontend below and the Vite dev server (SEC-4).
+      Cors__AllowedOrigins__0: http://localhost:3000
+      Cors__AllowedOrigins__1: http://localhost:5173
     ports:
       - "8080:8080"
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+  # Doesn't depend on the API, so the page can be seen with the API down.
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_ORIGIN: http://localhost:8080
+    ports:
+      - "3000:8080"
 
 volumes:
   db-data:

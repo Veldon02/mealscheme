@@ -196,7 +196,7 @@ The app is a responsive web app with two layouts for one week view, and it is us
 - **UX-6 Household context.** The current household name is always visible, with a switcher when the user has more than one.
 - **UX-7 Feedback.** Saves show success or a clear, human-readable error. Validation messages explain the rule, e.g. “‘Pasta’ already exists as a side.”
 - **UX-8 Loading and empty states.** Each view has loading, empty and error states. A new household shows a short hint on how to plan the first week.
-- **UX-9 Accessibility.** Follow WCAG 2.1 AA basics: keyboard navigation, visible focus, labelled controls and sufficient contrast.
+- **UX-9 Accessibility.** Out of scope. It may be considered later.
 - **UX-10 Language.** English only, but all UI strings live in one place so localization can be added later.
 
 ## Non-functional and engineering requirements
@@ -290,6 +290,7 @@ The MVP is sign-in, one shared household, the week planner with three slots, the
 | Account deletion and an admin panel | Later | Needed before opening to public users |
 | Real-time sync between partners | Later | Only if last save wins causes problems |
 | Localization (e.g. Ukrainian) | Later | Enabled by UX-10 |
+| Accessibility (e.g. WCAG 2.1 AA) | Later | UX-9 |
 
 ## Assumptions and open questions
 
@@ -332,7 +333,7 @@ Build in five thin phases. Each phase ends deployed to Azure through the pipelin
 2. **Identity and households.** Google sign-in, user records, create and switch households, add member by email with pending members, and authorization on every endpoint. Requirements: AUTH, HH, SEC-1 to SEC-3, BR-1, BR-2, BR-15.
 3. **Library.** Dishes, sides, proteins and places with name normalization, uniqueness, rename and archive. Requirements: LIB, BR-3 to BR-7.
 4. **Week planner.** Week view on desktop and mobile, meal entries of all three types with inline item creation, day notes, week navigation and read-only past weeks. Requirements: PLAN, ENTRY, NOTE, HIST, UX, BR-8 to BR-14, PERF.
-5. **Hardening and launch.** Manual check of key flows, accessibility pass, rate limiting, error and empty states, then real use by the household for the four-week success period. Requirements: TEST-4, SEC-8, UX-7 to UX-9.
+5. **Hardening and launch.** Manual check of key flows, rate limiting, error and empty states, then real use by the household for the four-week success period. Requirements: TEST-4, SEC-8, UX-7, UX-8.
 
 **Definition of done for every task**
 
